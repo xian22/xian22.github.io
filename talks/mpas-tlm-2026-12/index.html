@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MPAS TLM Talk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<style>
+:root{--bg:#0e1117;--fg:#e8e8e8;--mut:#9aa0aa;color-scheme:dark}
+html,body{background:var(--bg);margin:0}
+.reveal-viewport{background:var(--bg)}
+.reveal{font-family:'Source Serif 4',Georgia,serif;color:var(--fg)}
+.reveal .slides section{height:1080px;box-sizing:border-box;padding:30px 100px;text-align:left;flex-direction:column;justify-content:center}
+.reveal .slides section.vid{padding:0}
+.reveal h1,.reveal h2,.reveal h3{font-family:'Source Serif 4',Georgia,serif;color:#fff;text-transform:none;letter-spacing:0;font-weight:500}
+.reveal h2{font-size:66px;margin:0 0 40px;text-align:center}
+.reveal video{display:block;width:1920px;height:1080px;max-width:none;max-height:none;margin:0}
+.title{display:flex;flex-direction:column;justify-content:center;height:100%;text-align:center}
+.title h1{font-size:76px;line-height:1.2}
+.title .sub{font-size:38px;color:#58C4DD;margin-top:30px}.title .auth{font-size:34px;margin-top:60px}
+.title .date{font-size:28px;color:var(--mut)}
+.sect{display:flex;flex-direction:column;justify-content:center;height:100%;text-align:center}
+.sect .num{font-size:140px;color:#58C4DD;line-height:1}.sect h1{font-size:80px}.sect .sub{font-size:36px;color:var(--mut)}
+ul.big{font-size:46px;line-height:1.4;margin:10px 0 0 40px}ul.big li{margin-bottom:18px}
+.cap{font-size:34px;color:var(--mut);text-align:center;margin-top:26px}.cap.big2{font-size:42px;color:var(--fg)}
+.row{display:flex;gap:40px;justify-content:center;margin-top:50px}
+.stat{text-align:center;min-width:460px}.stat .n{font-size:130px;line-height:1.05}.stat .l{font-size:36px;color:var(--mut)}
+.three,.two{display:grid;gap:40px;margin-top:30px}.three{grid-template-columns:1fr 1fr 1fr}.two{grid-template-columns:1fr 1fr;align-items:center}
+.box{border:3px solid;border-radius:14px;padding:30px 36px;font-size:40px;line-height:1.4}.box h3{font-size:52px;margin:0 0 14px}
+.box .small{font-size:32px;color:var(--mut)}
+.card{background:#fff;border-radius:12px;padding:14px;display:flex;justify-content:center;width:max-content;margin:0 auto}
+.card img{margin:0;display:block}
+.pill{border:3px solid;border-radius:40px;padding:16px 34px;font-size:38px}
+.tbl{font-size:38px;border-collapse:collapse;margin:20px auto;width:100%}
+.tbl th,.tbl td{border-bottom:1px solid #333;padding:16px 18px;text-align:left}.tbl th{color:#58C4DD;font-weight:500}
+.reveal .progress{color:#58C4DD}
+.bars{display:flex;flex-direction:column;gap:26px;margin:10px 40px}
+.bar{display:grid;grid-template-columns:360px 1fr 140px;align-items:center;gap:24px;font-size:40px}
+.bt{background:#1b2030;border-radius:8px;height:64px}.bf{height:64px;border-radius:8px}.bv{font-size:44px}
+</style></head>
+<body><div class="reveal"><div class="slides">
+<section class="" data-transition="fade"><div class="title">
+      <h1>A tangent-linear and adjoint model for MPAS,<br>built with AI agents inside JEDI</h1>
+      <p class="sub">Part I: development and validation &nbsp;·&nbsp; Part II: cycled 4D-Var</p>
+      <p class="auth">Christian Sampson, Yannick Trémolet, Thomas Auligné &nbsp;·&nbsp; JCSDA</p>
+      <p class="date">informal seminar · 17 December 2026</p></div><aside class="notes">Twenty minutes: what 4D-Var needs, how the TLM was built, how we tested it, and what it does in cycling.</aside></section>
+<section class="" data-transition="fade"><div class="sect"><div class="num">1</div><h1>What are 4D-Var and a TLM?</h1><p class="sub">a cartoon with a pendulum as the 'model'</p></div></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S01_Problem_00.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S01_Problem_01.mp4"></video><aside class="notes">The dashed line is the truth we never see.</aside></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S01_Problem_02.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S02_ShockVsSmooth_00.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S02_ShockVsSmooth_01.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S02_ShockVsSmooth_02.mp4"></video><aside class="notes">3D-Var corrects the state at a single time; the jump is not in balance with the model&#x27;s dynamics, which rings (gravity waves) while it adjusts.</aside></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S03_CostFunction_00.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S03_CostFunction_01.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S03_CostFunction_02.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S03_CostFunction_03.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S04_FitTheWindow_00.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S04_FitTheWindow_01.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S04_FitTheWindow_02.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S05_TangentLinear_00.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S05_TangentLinear_01.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S05_TangentLinear_02.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S05_TangentLinear_03.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S05_TangentLinear_04.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S05_TangentLinear_05.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S06_Adjoint_00.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S06_Adjoint_01.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S06_Adjoint_02.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S06_Adjoint_03.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S06_Adjoint_04.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S07_Incremental_00.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S07_Incremental_01.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S07_Incremental_02.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/S07_Incremental_03.mp4"></video></section>
+<section class="" data-transition="fade"><div class="sect"><div class="num">2</div><h1>How it was built</h1><p class="sub">AI coding agents, with JEDI as the development engine</p></div></section>
+<section class="" data-transition="fade"><h2>The brief (July 2026)</h2>
+      <ul class="big">
+       <li>Write a <b>multi-processor TLM and adjoint for MPAS</b> inside JEDI-BUNDLE</li>
+       <li>Dynamics first, designed so physics can be added</li>
+       <li>FV3-JEDI as the template; the single-processor pyMPAS-Adjoint (Tian et al.) as an example</li>
+       <li>Pass JEDI's tangent-linear and adjoint tests <b>without breaking any existing test</b></li>
+      </ul>
+      <div class="row">
+       <div class="stat"><div class="n" style="color:#5CD0B3">a weekend</div><div class="l">first dry TLM, minimal steering</div></div>
+       <div class="stat"><div class="n" style="color:#58C4DD">~7 days</div><div class="l">agent time: dynamics TLM + adjoint</div></div>
+       <div class="stat"><div class="n" style="color:#FF862F">~2 weeks</div><div class="l">agent time: linearized physics</div></div>
+      </div>
+      <p class="cap">Claude Code (Claude Fable 5, then Opus 5 / 5.5) on an 8-core workstation; humans approved, steered and reviewed.
+      Agent time excludes waiting for approvals.</p><aside class="notes">Agent working time = making changes, running JEDI tests and small experiments; not waiting for approval.</aside></section>
+<section class="" data-transition="fade"><h2>JEDI as the development engine</h2>
+      <div class="three">
+       <div class="box" style="border-color:#5CD0B3"><h3 style="color:#5CD0B3">constraint</h3>
+         <p>Taylor and adjoint tests, the TLMToolBox: criteria in code the agent did not write</p></div>
+       <div class="box" style="border-color:#58C4DD"><h3 style="color:#58C4DD">experiment driver</h3>
+         <p>YAML-configured MPAS, 3D-Var, 3D-FGAT and 4D-Var runs: switch physics on/off, compare like for like</p></div>
+       <div class="box" style="border-color:#FFFF00"><h3 style="color:#FFFF00">context provider</h3>
+         <p>rich logs from every run: the agent reads what happened instead of guessing</p></div>
+      </div>
+      <p class="cap big2">Everything except the TLM is vetted code, so the agent's attention stays on one component, and false successes are harder.</p></section>
+<section class="" data-transition="fade"><h2>What is in the linear model</h2>
+      <table class="tbl">
+       <tr><th>component</th><th>how it was linearized</th></tr>
+       <tr><td>dynamics (MPAS dynamical core, transport)</td><td>hand-written from the MPAS source; sub-stepped scalar transport</td></tr>
+       <tr><td>convection (new Tiedtke) · gravity-wave drag · WSM6 microphysics</td><td>source transformation with <b>Tapenade</b>, then regularized</td></tr>
+       <tr><td>YSU boundary layer · surface layer · land surface</td><td>hand-written, frozen exchange coefficients</td></tr>
+       <tr><td>long-wave radiation</td><td>banded Jacobian from extra RRTMG calls</td></tr>
+      </table>
+      <p class="cap">Every scheme has its own YAML switch, so the agent (and we) could test each one on and off without recompiling.</p></section>
+<section class="" data-transition="fade"><h2>Two bugs every standard test missed</h2>
+      <div class="two">
+       <div class="box" style="border-color:#FC6255"><h3 style="color:#FC6255">frozen trajectory</h3>
+        <p>The 4D-Var TLM was linearized about a state that never moved through the window.</p>
+        <p class="small">Taylor and adjoint tests passed. Found by cycling, and by changing the inner-loop geometry.</p></div>
+       <div class="box" style="border-color:#FF862F"><h3 style="color:#FF862F">transport instability</h3>
+        <p>The linearized scalar transport blew up at vertical Courant numbers of ~3–4.</p>
+        <p class="small">7 failed 4D-Var cycles, never in dry runs. Fixed by sub-stepping. Found with perturbation-growth diagnostics.</p></div>
+      </div>
+      <p class="cap big2">The tests check that the code is <i>a</i> correct linear model. Only cycling showed whether it was linearized about the right state, and stable.</p></section>
+<section class="" data-transition="fade"><div class="sect"><div class="num">3</div><h1>Is the linear model right?</h1><p class="sub">adjoint test · Taylor test · linearization error vs. nonlinearity</p></div></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/T01_TaylorTest_00.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/T01_TaylorTest_01.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/T01_TaylorTest_02.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/T01_TaylorTest_03.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/T01_TaylorTest_04.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/T01_TaylorTest_05.mp4"></video><aside class="notes">Dynamics TLM converges with slope ~1 down to 1e-6 in T, then round-off takes over.</aside></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/T01_TaylorTest_06.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/T02_Theta_00.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/T02_Theta_01.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/T02_Theta_02.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/T02_Theta_03.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/T02_Theta_04.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/T02_Theta_05.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/T02_Theta_06.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/T02_Theta_07.mp4"></video></section>
+<section class="" data-transition="fade"><h2>Real 4D-Var increments: r and θ by model level</h2><div class="card"><img src="figs/lev_1h_6h.png" style="height:790px;width:auto"></div><p class="cap"><span style="color:#58C4DD">full-physics TL</span> below <span style="color:#FF862F">dynamics-only TL</span> and below <b>θ</b> (dashed) for most fields and levels to +6 h. 30 increments, 120 km, 84 levels.</p><aside class="notes">Pooled over 30 consecutive analysis increments. Above ~45 km humidity is numerically dry, so ignore those values.</aside></section>
+<section class="" data-transition="fade"><div class="sect"><div class="num">4</div><h1>Does it make better forecasts?</h1><p class="sub">one month of cycling, 120 km, 84 levels</p></div></section>
+<section class="" data-transition="fade"><h2>The experiments</h2>
+      <ul class="big">
+       <li>2 July – 3 August 2026, MPAS 120 km, 84 levels, 6-h windows</li>
+       <li><b>Same</b> observations, background-error covariance and workflow for all of them</li>
+       <li>1 outer loop, 50 Lanczos iterations; 5-day forecasts from 00 and 12 UTC; verified against ERA5</li>
+      </ul>
+      <div class="row">
+       <div class="pill" style="border-color:#BBBBBB">3D-Var</div>
+       <div class="pill" style="border-color:#FF862F">3D-FGAT</div>
+       <div class="pill" style="border-color:#83C167">4D-Var, dynamics-only TL</div>
+       <div class="pill" style="border-color:#D147BD">4D-Var, full-physics TL</div>
+      </div></section>
+<section class="" data-transition="fade"><h2>Backgrounds fit the observations better</h2><div class="card"><img src="figs/var_j0_vs_3dvar.png" style="height:auto;width:1640px"></div><p class="cap">Initial cost J(0) relative to 3D-Var: the forecast from the previous analysis is closer to the new observations.</p></section>
+<section class="" data-transition="fade"><h2>Forecast RMSE vs. 3D-Var (global, against ERA5)</h2><div class="card"><img src="figs/var_wb_scorecard_global.png" style="height:800px;width:auto"></div><p class="cap">full-physics 4D-Var: significantly better in <b style="color:#58C4DD">190 of 231</b> cells, worse in 4. Dry 4D-Var and 3D-FGAT degrade geopotential height.</p><aside class="notes">Blue = lower RMSE than 3D-Var. Dots = significant.</aside></section>
+<section class="" data-transition="fade"><h2>Why did heights get worse? Slow loss of dry mass</h2>
+      <div class="two">
+       <div><ul class="big">
+        <li>Without surface-pressure observations, cycling slowly loses dry mass</li>
+        <li>Single-cycle tests: mostly from the humidity-sounding radiances</li>
+        <li>The linearized physics reduces it</li>
+        <li><b>Adding station and ship surface pressure</b> reverses the height degradation, for 3D-FGAT and full-physics 4D-Var alike</li>
+       </ul></div>
+       <div class="card"><img src="figs/ps_global.png" style="height:800px"></div>
+      </div><aside class="notes">Right: 10-day experiments, + Ps vs no Ps, global. Blue = better with surface pressure.</aside></section>
+<section class="" data-transition="fade"><h2>What it costs (per cycle, relative to 3D-Var)</h2>
+      <div class="bars">
+       <div class="bar"><div class="bl">3D-Var</div><div class="bt"><div class="bf" style="width:7.5%;background:#BBBBBB"></div></div><div class="bv">1×</div></div>
+       <div class="bar"><div class="bl">3D-FGAT</div><div class="bt"><div class="bf" style="width:8.1%;background:#FF862F"></div></div><div class="bv">1.08×</div></div>
+       <div class="bar"><div class="bl">4D-Var, dry TL</div><div class="bt"><div class="bf" style="width:66.9%;background:#83C167"></div></div><div class="bv">8.9×</div></div>
+       <div class="bar"><div class="bl">4D-Var, full TL</div><div class="bt"><div class="bf" style="width:100.0%;background:#D147BD"></div></div><div class="bv">13.3×</div></div>
+      </div>
+      <p class="cap big2">The TL and adjoint run 50 times per cycle; linearized physics adds 32 % to each TL run and 90 % to each adjoint run.</p>
+      <p class="cap">Part is implementation, not method: the change to observation-operator variables, applied at 37 model times, is slow.</p><aside class="notes">From Part II Table: variational wall time 294 s (3D-Var) to 3910 s (full 4D-Var) on 512 tasks; 5-day forecast cost is the same for all.</aside></section>
+<section class="" data-transition="fade"><h2>Summary</h2>
+      <ul class="big">
+       <li>AI agents, with JEDI as the engine, built an MPAS TLM and adjoint <b>with linearized physics</b> in about three agent-weeks</li>
+       <li>Adjoint exact to 10<sup>−12</sup>; dynamics TLM converges to round-off; physics checked scheme by scheme in single columns</li>
+       <li>For real increments, the full-physics TLM error stays below the model's own nonlinearity to +6 h</li>
+       <li>Full-physics 4D-Var beats 3D-Var: J(0) −7.6 %, 190 of 231 scorecard cells better</li>
+       <li>Open: cost, WSM6 beyond 6 h, dry mass without surface pressure, and maintenance as MPAS evolves</li>
+      </ul></section>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/notes/notes.min.js"></script>
+<script>
+Reveal.initialize({width:1920,height:1080,margin:0,minScale:0.1,maxScale:2,center:false,hash:true,controls:true,
+  progress:true,slideNumber:'c/t',display:'flex',transition:'fade',backgroundTransition:'none',viewDistance:4,plugins:[RevealNotes]});
+</script></body></html>
