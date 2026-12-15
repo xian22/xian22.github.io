@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adjoint Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<style>
+:root{--bg:#0e1117;--fg:#e8e8e8;--mut:#9aa0aa;color-scheme:dark}
+html,body{background:var(--bg);margin:0}
+.reveal-viewport{background:var(--bg)}
+.reveal{font-family:'Source Serif 4',Georgia,serif;color:var(--fg)}
+.reveal .slides section{height:1080px;box-sizing:border-box;padding:30px 100px;text-align:left;flex-direction:column;justify-content:center}
+.reveal .slides section.vid{padding:0}
+.reveal h1,.reveal h2,.reveal h3{font-family:'Source Serif 4',Georgia,serif;color:#fff;text-transform:none;letter-spacing:0;font-weight:500}
+.reveal h2{font-size:66px;margin:0 0 40px;text-align:center}
+.reveal video{display:block;width:1920px;height:1080px;max-width:none;max-height:none;margin:0}
+.title{display:flex;flex-direction:column;justify-content:center;height:100%;text-align:center}
+.title h1{font-size:76px;line-height:1.2}
+.title .sub{font-size:38px;color:#58C4DD;margin-top:30px}.title .auth{font-size:34px;margin-top:60px}
+.title .date{font-size:28px;color:var(--mut)}
+.sect{display:flex;flex-direction:column;justify-content:center;height:100%;text-align:center}
+.sect .num{font-size:140px;color:#58C4DD;line-height:1}.sect h1{font-size:80px}.sect .sub{font-size:36px;color:var(--mut)}
+ul.big{font-size:46px;line-height:1.4;margin:10px 0 0 40px}ul.big li{margin-bottom:18px}
+.cap{font-size:34px;color:var(--mut);text-align:center;margin-top:26px}.cap.big2{font-size:42px;color:var(--fg)}
+.row{display:flex;gap:40px;justify-content:center;margin-top:50px}
+.stat{text-align:center;min-width:460px}.stat .n{font-size:130px;line-height:1.05}.stat .l{font-size:36px;color:var(--mut)}
+.three,.two{display:grid;gap:40px;margin-top:30px}.three{grid-template-columns:1fr 1fr 1fr}.two{grid-template-columns:1fr 1fr;align-items:center}
+.box{border:3px solid;border-radius:14px;padding:30px 36px;font-size:40px;line-height:1.4}.box h3{font-size:52px;margin:0 0 14px}
+.box .small{font-size:32px;color:var(--mut)}
+.card{background:#fff;border-radius:12px;padding:14px;display:flex;justify-content:center;width:max-content;margin:0 auto}
+.card img{margin:0;display:block}
+.pill{border:3px solid;border-radius:40px;padding:16px 34px;font-size:38px}
+.tbl{font-size:38px;border-collapse:collapse;margin:20px auto;width:100%}
+.tbl th,.tbl td{border-bottom:1px solid #333;padding:16px 18px;text-align:left}.tbl th{color:#58C4DD;font-weight:500}
+.reveal .progress{color:#58C4DD}
+.bars{display:flex;flex-direction:column;gap:26px;margin:10px 40px}
+.bar{display:grid;grid-template-columns:360px 1fr 140px;align-items:center;gap:24px;font-size:40px}
+.bt{background:#1b2030;border-radius:8px;height:64px}.bf{height:64px;border-radius:8px}.bv{font-size:44px}
+</style></head>
+<body><div class="reveal"><div class="slides">
+<section class="" data-transition="fade"><div class="title">
+      <h1>Where does the adjoint come in?</h1>
+      <p class="sub">from one observation to the 4D-Var gradient, with a pendulum as the model</p>
+      <p class="auth">Christian Sampson · JCSDA</p></div></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/A1_TwoCurves_00.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/A1_TwoCurves_01.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/A1_TwoCurves_02.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/A1_TwoCurves_03.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/A2_BackInTime_00.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/A2_BackInTime_01.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/A2_BackInTime_02.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/A3_TLMForward_00.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/A3_TLMForward_01.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/A4_NoInverse_00.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/A4_NoInverse_01.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/A4_NoInverse_02.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/A4_NoInverse_03.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/A5_LeastSquares_00.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/A5_LeastSquares_01.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/A5_LeastSquares_02.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/A5_LeastSquares_03.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/A5_LeastSquares_04.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/B1_DescentLoop_00.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/B1_DescentLoop_01.mp4"></video></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/B1_DescentLoop_02.mp4"></video><aside class="notes">Forward pass with the TLM; with dx0 = 0 the forecast is the first guess.</aside></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/B1_DescentLoop_03.mp4"></video><aside class="notes">The adjoint sweep carries each misfit back to the start; the arrow is minus alpha times the partial sum of M_i^T H^T (H M_i dx0 - d_i).</aside></section>
+<section class="vid" data-transition="none" data-background-color="#0e1117"><video data-autoplay muted playsinline preload="auto" data-src="media/B1_DescentLoop_04.mp4"></video><aside class="notes">Step downhill: dx0 &lt;- dx0 - alpha M^T (M dx0 - d).</aside></section>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/notes/notes.min.js"></script>
+<script>
+Reveal.initialize({width:1920,height:1080,margin:0,minScale:0.1,maxScale:2,center:false,hash:true,controls:true,
+  progress:true,slideNumber:'c/t',display:'flex',transition:'fade',backgroundTransition:'none',viewDistance:4,plugins:[RevealNotes]});
+</script></body></html>
