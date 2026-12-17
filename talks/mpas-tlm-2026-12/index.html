@@ -153,7 +153,7 @@ ul.big{font-size:46px;line-height:1.4;margin:10px 0 0 40px}ul.big li{margin-bott
        <div class="pill" style="border-color:#D147BD">4D-Var, full-physics TL</div>
       </div></section>
 <section class="" data-transition="fade"><h2>Backgrounds fit the observations better</h2><div class="card"><img src="figs/var_j0_vs_3dvar.png" style="height:auto;width:1640px"></div><p class="cap">Initial cost J(0) relative to 3D-Var: the forecast from the previous analysis is closer to the new observations.</p></section>
-<section class="" data-transition="fade"><h2>Forecast RMSE vs. 3D-Var (global, against ERA5)</h2><div class="card"><img src="figs/var_wb_scorecard_global.png" style="height:800px;width:auto"></div><p class="cap">full-physics 4D-Var: significantly better in <b style="color:#58C4DD">190 of 231</b> cells, worse in 4. Dry 4D-Var and 3D-FGAT degrade geopotential height.</p><aside class="notes">Blue = lower RMSE than 3D-Var. Dots = significant.</aside></section>
+<section class="" data-transition="fade"><h2>Forecast RMSE vs. 3D-Var + Ps (global, full month)</h2><div class="card"><img src="figs/month_scorecard_global.png" style="height:760px;width:auto"></div><p class="cap">full-physics 4D-Var + Ps: better in <b style="color:#58C4DD">218 of 231</b> cells, worse in 3 (Q1000, 0–24 h). The baseline assimilates Ps, so runs without it lose heights.</p><aside class="notes">All 8 runs on one common mask, 59 cycles 00/12 UTC, 5 July to 3 August, against ERA5. Baseline afbc73 = 3D-Var with the same 4x-daily station and ship surface pressure. Blue = lower RMSE, dots = 95 % significance. Median global change of full TL + Ps: -6.0 %. At analysis time Z1000: dry TL + Ps +28 %, full TL + Ps -7.8 %. Same card as the surface-pressure page. Dry TL + Ps: 202 better / 11 worse.</aside></section>
 <section class="" data-transition="fade"><h2>Why did heights get worse? Slow loss of dry mass</h2>
       <div class="two">
        <div><ul class="big">
@@ -178,7 +178,7 @@ ul.big{font-size:46px;line-height:1.4;margin:10px 0 0 40px}ul.big li{margin-bott
        <li>AI agents, with JEDI as the engine, built an MPAS TLM and adjoint <b>with linearized physics</b> in about three agent-weeks</li>
        <li>Adjoint exact to 10<sup>−12</sup>; dynamics TLM converges to round-off; physics checked scheme by scheme in single columns</li>
        <li>For real increments, the full-physics TLM error stays below the model's own nonlinearity to +6 h</li>
-       <li>Full-physics 4D-Var beats 3D-Var: J(0) −7.6 %, 190 of 231 scorecard cells better</li>
+       <li>Full-physics 4D-Var beats 3D-Var: J(0) −7.6 %; with surface pressure, 218 of 231 scorecard cells better over a month</li>
        <li>Open: cost, WSM6 beyond 6 h, dry mass without surface pressure, and maintenance as MPAS evolves</li>
       </ul></section>
 </div></div>
